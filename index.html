@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Good · Early Bird</title>
+<meta name="description" content="Apúntate al Early Bird de The Good: pack de 3 clases semanales a 120 €/mes en lugar de 135 € durante tus 3 primeros meses. Solo para los 100 primeros inscritos.">
+<meta property="og:title" content="The Good · Early Bird">
+<meta property="og:description" content="Apúntate al Early Bird de The Good: pack de 3 clases semanales a 120 €/mes en lugar de 135 € durante tus 3 primeros meses. Solo para los 100 primeros inscritos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/fachada.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1B1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Archivo:wght@500..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F0E8}
+a{color:#5C4A3C}a:hover{color:#1B1917}
+.eb-hero{background-image:linear-gradient(90deg,rgba(27,25,23,.86) 0%,rgba(52,40,33,.66) 55%,rgba(52,40,33,.35) 100%),url(/img/pilates.jpg);background-size:cover;background-position:center}
+.eb-fisio{background-image:url(/img/fisio.jpg);background-size:cover;background-position:center}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+@media (max-width:640px){[style*="padding: 100px 32px"],[style*="padding: 96px 32px"],[style*="padding: 80px 32px"]{padding:56px 20px!important}
+[style*="padding: 16px 32px"],[style*="padding: 48px 32px"]{padding-left:20px!important;padding-right:20px!important}
+[style*="padding: 36px"]{padding:22px!important}h2{font-size:32px!important}
+[style*="font-size: 72px"]{font-size:56px!important}[style*="min-height: 320px"]{min-height:260px!important}}
+</style>
+<style>html{scroll-behavior:smooth;scroll-padding-top:80px}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">Activa JavaScript para ver la web de The Good. Teléfono y WhatsApp: 646 642 693 · C/ Gales 39, local 3 · 28052 El Cañaveral, Madrid.</p></noscript>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1917; background: #F5F0E8; min-width: 0">
+
+<!-- CABECERA -->
+<header style="background: #F5F0E8; border-bottom: 1px solid #D6C8B4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="https://thegood-web.vercel.app" aria-label="The Good, ir a la web" style="display: flex; flex-direction: column; gap: 6px; line-height: 1">
+<img src="/img/logo-the-good.svg" alt="the good" style="height: 38px; width: auto; display: block">
+<span style="font-family: Archivo, sans-serif; font-size: 8.5px; letter-spacing: 2.4px; font-weight: 700">WELLNESS &amp; SPORT PERFORMANCE</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2.4px; font-weight: 700">APERTURA · ENERO 2027</span>
+<a href="#apuntate" style="background: #1B1917; color: #F5F0E8; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none">Apúntate</a>
+</div>
+</div>
+</header>
+
+<!-- HERO + FORMULARIO -->
+<section class="eb-hero" style="color: #F5F0E8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-top: 24px">
+<img src="/img/tg-crema.svg" alt="" aria-hidden="true" style="width: 96px; height: auto; display: block">
+<span style="align-self: flex-start; font-family: Archivo, sans-serif; font-size: 13px; letter-spacing: 3px; font-weight: 700; border: 1px solid rgba(245,240,232,.5); border-radius: 999px; padding: 9px 18px">PRÓXIMA APERTURA · ENERO 2027</span>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: .95; letter-spacing: -1.5px">Early Bird</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 520px; color: #E9E2D7">Sé de los primeros en The Good. Los 100 primeros inscritos entrenan 3 veces por semana al precio de 2 durante sus 3 primeros meses.</p>
+<div style="align-self: flex-start; background: rgba(245,240,232,.96); color: #1B1917; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; max-width: 480px">
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2.4px; font-weight: 700; color: #5C4A3C">PACK 3 CLASES SEMANALES</span>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px">
+<span style="font-family: 'Bodoni Moda', serif; font-size: 72px; font-weight: 500; line-height: .9">120 €</span>
+<span style="font-size: 17px; color: #4E4943">/mes</span>
+<span style="font-size: 20px; color: #4E4943; text-decoration: line-through">135 €</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45">
+<span style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C4A3C" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Durante tus 3 primeros meses</span>
+<span style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C4A3C" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pilates suelo, pilates máquina, barre y entrenamientos personales grupales</span>
+<span style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5C4A3C" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Solo para los 100 primeros inscritos</span>
+</div>
+</div>
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2.4px; font-weight: 700; color: #D6C8B4">+23 AÑOS DE EXPERIENCIA · EL CAÑAVERAL, MADRID</span>
+</div>
+
+<div id="apuntate" style="flex: 1 1 520px; min-width: 0; background: #F5F0E8; color: #1B1917; border-radius: 24px; padding: 36px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 22px">
+<div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 34px; line-height: 1.05">Reserva tu plaza</h2>
+<p style="margin: 8px 0 0; font-size: 15px; color: #4E4943">Quedan plazas de las 100 Early Bird. Te avisaremos antes que a nadie.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Nombre *<input type="text" autocomplete="given-name" value="{{ nombre }}" onChange="{{ setNombre }}" placeholder="Tu nombre" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Apellidos *<input type="text" autocomplete="family-name" value="{{ apellidos }}" onChange="{{ setApellidos }}" placeholder="Tus apellidos" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Email *<input type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="tu@email.com" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Teléfono *<input type="tel" autocomplete="tel" value="{{ telefono }}" onChange="{{ setTelefono }}" placeholder="+34 600 000 000" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
+</div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="padding: 0; margin-bottom: 12px; font-size: 15px; font-weight: 600">¿Sobre qué quieres que te informemos? <span style="font-weight: 400; color: #4E4943; font-size: 14px">Marca todas las que quieras</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ intereses }}" as="i" hint-placeholder-count="9">
+<label style="{{ i.style }}"><input type="checkbox" checked="{{ i.on }}" onChange="{{ i.toggle }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1B1917">{{ i.name }}</label>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{ privacidad }}" onChange="{{ togglePrivacidad }}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: #1B1917">He leído y acepto la <a href="#">política de privacidad</a> *</label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{ comercial }}" onChange="{{ toggleComercial }}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: #1B1917">Quiero recibir información y promociones de The Good por email, WhatsApp o teléfono</label>
+</div>
+<button type="button" onClick="{{ enviar }}" style="{{ enviarStyle }}">Quiero mi plaza Early Bird</button>
+<span style="font-size: 13px; color: #4E4943; text-align: center">{{ ayuda }}</span>
+</form>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 12px 0">
+<div style="width: 60px; height: 60px; border-radius: 50%; background: #1B1917; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F5F0E8" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 40px; line-height: 1.05">¡Ya estás dentro{{ nombreComa }}!</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4E4943">Tu plaza Early Bird está reservada: pack de 3 clases semanales a 120 €/mes durante tus 3 primeros meses. Te escribiremos a {{ emailMostrar }} antes de la apertura.</p>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #5C4A3C">TE INFORMAREMOS SOBRE</span>
+<span style="font-size: 15px; line-height: 1.6">{{ resumen }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="https://wa.me/34646642693?text=Hola%20The%20Good%2C%20me%20he%20apuntado%20al%20Early%20Bird" style="background: #1B1917; color: #F5F0E8; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Escríbenos por WhatsApp</a>
+<button type="button" onClick="{{ reiniciar }}" style="background: transparent; border: none; color: #5C4A3C; font-weight: 600; padding: 12px 6px; min-height: 44px">Apuntar a otra persona</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- QUÉ ENCONTRARÁS -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 100px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="max-width: 640px">
+<span style="font-family: Archivo, sans-serif; font-size: 13px; letter-spacing: 3px; font-weight: 700; color: #5C4A3C">UN NUEVO LUGAR PARA CUIDARTE</span>
+<h2 style="margin: 12px 0 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 52px; line-height: 1.02; letter-spacing: -.5px">Todo lo que necesitas para cuidarte en un único espacio.</h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: #4E4943">Más de 23 años de experiencia cuidando de tu salud. Tratamos con personas, no con patologías. C/ Gales 39, local 3 · El Cañaveral, Madrid.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 360px; min-width: 0; border-radius: 22px; overflow: hidden; position: relative; min-height: 320px; display: flex; align-items: flex-end">
+<img src="/img/pilates.jpg" alt="Clase de pilates reformer" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: relative; margin: 18px; background: rgba(245,240,232,.94); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #5C4A3C">MOVIMIENTO</span>
+<strong style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px">Pilates suelo y máquina · Barre y Yoga · Entrenamientos personales</strong>
+</div>
+</div>
+<div class="eb-fisio" role="img" aria-label="Fisioterapeuta tratando la rodilla de un deportista" style="flex: 1 1 360px; min-width: 0; border-radius: 22px; min-height: 320px; display: flex; align-items: flex-end">
+<div style="margin: 18px; background: rgba(245,240,232,.94); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Archivo, sans-serif; font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #5C4A3C">SALUD</span>
+<strong style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px">Fisioterapia · Unidad de la mujer · Readaptación deportiva · Medicina deportiva</strong>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section style="background: #D6C8B4">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 44px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 48px; line-height: 1">Así funciona</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0">
+<div style="border-top: 2px solid #1B1917; padding: 24px 28px 0 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 40px">01</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600">Te apuntas</h3>
+<p style="margin: 0; color: #3B3631; line-height: 1.6; font-size: 15px">Rellenas el formulario y marcas lo que te interesa. Sin pagar nada.</p>
+</div>
+<div style="border-top: 2px solid #1B1917; padding: 24px 28px 0 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 40px">02</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600">Te informamos primero</h3>
+<p style="margin: 0; color: #3B3631; line-height: 1.6; font-size: 15px">Si estás entre los 100 primeros, te confirmamos tu plaza y te informamos de lo que elegiste.</p>
+</div>
+<div style="border-top: 2px solid #1B1917; padding: 24px 28px 0 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 40px">03</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600">Empiezas en enero</h3>
+<p style="margin: 0; color: #3B3631; line-height: 1.6; font-size: 15px">Entrenas 3 veces por semana a 120 €/mes, en lugar de 135 €, durante tus 3 primeros meses.</p>
+</div>
+</div>
+<a href="#apuntate" style="align-self: flex-start; background: #1B1917; color: #F5F0E8; padding: 17px 30px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px">Quiero mi plaza</a>
+</div>
+</section>
+
+<!-- PREGUNTAS -->
+<section style="max-width: 900px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1; text-align: center">Dudas rápidas</h2>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+<div style="border-bottom: 1px solid #D6C8B4">
+<button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width: 100%; background: transparent; border: none; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; text-align: left; font-size: 18px; font-weight: 600; color: #1B1917; min-height: 44px"><span>{{ q.q }}</span><span style="color: #5C4A3C; font-size: 24px; line-height: 1">{{ q.icon }}</span></button>
+<sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 20px; color: #4E4943; line-height: 1.65; font-size: 16px">{{ q.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- PIE -->
+<footer style="background: #1B1917; color: #BDB3A6; font-size: 14px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<img src="/img/logo-the-good-crema.svg" alt="the good" style="width: 160px; height: auto; display: block">
+<span style="font-family: Archivo, sans-serif; font-size: 9px; letter-spacing: 2.4px; color: #D6C8B4; font-weight: 700">WELLNESS &amp; SPORT PERFORMANCE CENTER</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<span>C/ Gales 39, local 3 · 28052 El Cañaveral, Madrid</span>
+<a href="tel:+34646642693" style="color: #BDB3A6">+34 646 642 693</a>
+<a href="https://thegood-web.vercel.app" style="color: #F5F0E8">Ver la web</a>
+<a href="#" style="color: #BDB3A6">Política de privacidad</a>
+<a href="#" style="color: #BDB3A6">Bases de la promoción</a>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="/dcrt.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false, faqOpen: 0 };
+  }
+  renderVals() {
+    const S = this.state;
+    const lista = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Yoga', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
+    const intereses = lista.map((n) => {
+      const on = S.sel.indexOf(n) !== -1;
+      return {
+        name: n, on,
+        style: (on ? 'background:#1B1917;color:#F5F0E8;border:1.5px solid #1B1917;' : 'background:#FFFFFF;color:#1B1917;border:1.5px solid #BDB3A6;') + 'border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;cursor:pointer',
+        toggle: () => this.setState({ sel: on ? S.sel.filter((x) => x !== n) : S.sel.concat([n]) })
+      };
+    });
+    const emailOk = /.+@.+\..+/.test(S.email);
+    const falta = [];
+    if (!S.nombre.trim()) falta.push('nombre');
+    if (!S.apellidos.trim()) falta.push('apellidos');
+    if (!emailOk) falta.push('un email válido');
+    if (S.telefono.replace(/\D/g, '').length < 9) falta.push('teléfono');
+    if (!S.sel.length) falta.push('al menos un interés');
+    if (!S.privacidad) falta.push('aceptar la privacidad');
+    const ok = falta.length === 0;
+    const faqData = [
+      ['¿En qué consiste la oferta?', 'El pack de 3 clases semanales cuesta 135 €/mes. Si estás entre los 100 primeros inscritos, lo pagas a 120 €/mes, el precio del pack de 2 clases, durante tus 3 primeros meses.'], ['¿Para qué clases vale?', 'Pilates suelo, pilates máquina, barre y entrenamientos personales grupales.'], ['¿Tengo que pagar algo ahora?', 'No. Apuntarte es gratis: solo reservas tu plaza Early Bird.'], ['¿Qué pasa después de los 3 meses?', 'Sigues con la tarifa habitual que elijas: 95 €/mes (1 sesión a la semana), 120 €/mes (2) o 135 €/mes (3).'],
+      ['¿Cuándo abre The Good?', 'En enero de 2027, en El Cañaveral, Madrid. Te avisaremos de la fecha exacta.'],
+      ['¿Puedo marcar varios intereses?', 'Sí. Marca todos los que quieras y te informaremos de cada uno.'],
+      ['¿Hasta cuándo puedo apuntarme?', 'Hasta completar las 100 plazas Early Bird.']
+    ];
+    const faqs = faqData.map((f, i) => ({ q: f[0], a: f[1], open: S.faqOpen === i, expanded: S.faqOpen === i ? 'true' : 'false', icon: S.faqOpen === i ? '−' : '+', toggle: () => this.setState({ faqOpen: S.faqOpen === i ? -1 : i }) }));
+    return {
+      intereses, faqs,
+      nombre: S.nombre, apellidos: S.apellidos, email: S.email, telefono: S.telefono,
+      setNombre: (e) => this.setState({ nombre: e.target.value }),
+      setApellidos: (e) => this.setState({ apellidos: e.target.value }),
+      setEmail: (e) => this.setState({ email: e.target.value }),
+      setTelefono: (e) => this.setState({ telefono: e.target.value }),
+      privacidad: S.privacidad, comercial: S.comercial,
+      togglePrivacidad: () => this.setState({ privacidad: !S.privacidad }),
+      toggleComercial: () => this.setState({ comercial: !S.comercial }),
+      enviar: () => { if (ok) this.setState({ sent: true }); else this.setState({ intento: true }); },
+      enviarStyle: (ok ? 'background:#1B1917;color:#F5F0E8;' : 'background:#BDB3A6;color:#1B1917;') + 'border:none;border-radius:999px;padding:17px;font-weight:600;font-size:16px;min-height:44px',
+      ayuda: ok ? 'Sin pagar nada ahora · Puedes darte de baja cuando quieras' : (S.intento ? 'Te falta: ' + falta.join(', ') + '.' : '* Campos obligatorios'),
+      notSent: !S.sent, sent: S.sent,
+      nombreComa: S.nombre.trim() ? ', ' + S.nombre.trim().split(' ')[0] : '',
+      emailMostrar: S.email || 'tu email',
+      resumen: S.sel.join(' · '),
+      reiniciar: () => this.setState({ nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false })
+    };
+  }
+}
+mountDC(Component, 'tpl', 'app', {});
+</script>
+</body>
+</html>
