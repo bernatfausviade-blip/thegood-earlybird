@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://apertura.thegoodmadrid.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Good · Early Bird</title>
 <meta name="description" content="Apúntate al Early Bird de The Good: pack de 3 clases semanales a 120 €/mes en lugar de 135 € durante tus 3 primeros meses. Solo para los 100 primeros inscritos.">
@@ -100,7 +101,9 @@ button{cursor:pointer}
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{ privacidad }}" onChange="{{ togglePrivacidad }}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: #1B1917">He leído y acepto la <a href="#">política de privacidad</a> *</label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45"><input type="checkbox" checked="{{ comercial }}" onChange="{{ toggleComercial }}" style="width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: #1B1917">Quiero recibir información y promociones de The Good por email, WhatsApp o teléfono</label>
 </div>
-<button type="button" onClick="{{ enviar }}" style="{{ enviarStyle }}">Quiero mi plaza Early Bird</button>
+<label aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">Tu web<input type="text" name="web" tabindex="-1" autocomplete="off" value="{{ web }}" onChange="{{ setWeb }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943; max-width: 260px">Código de seguridad: escribe <strong style="font-size: 18px; letter-spacing: 4px; color: #1B1917">{{ codigoMostrar }}</strong><input type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="{{ codigo }}" onChange="{{ setCodigo }}" placeholder="0000" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
+<button type="button" onClick="{{ enviar }}" style="{{ enviarStyle }}">{{ enviarTexto }}</button>
 <span style="font-size: 13px; color: #4E4943; text-align: center">{{ ayuda }}</span>
 </form>
 </sc-if>
@@ -211,7 +214,24 @@ button{cursor:pointer}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false, faqOpen: 0 };
+    this.state = { nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false, faqOpen: 0, codigo: '', codigoMostrar: '····', token: '', web: '', enviando: false, error: '' };
+  }
+  componentDidMount() { this.cargarCodigo(); }
+  cargarCodigo() {
+    fetch('/api/inscripcion', { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.code) this.setState({ codigoMostrar: d.code, token: d.token, codigo: '' }); }).catch(() => {});
+  }
+  enviarInscripcion() {
+    const S = this.state;
+    this.setState({ enviando: true, error: '' });
+    fetch('/api/inscripcion', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: S.nombre, apellidos: S.apellidos, email: S.email, telefono: S.telefono, intereses: S.sel, privacidad: S.privacidad, comercial: S.comercial, codigo: S.codigo, token: S.token, web: S.web })
+    }).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d.ok, error: d.error })))
+      .then((d) => {
+        if (d.ok) this.setState({ sent: true, enviando: false });
+        else { this.setState({ enviando: false, error: d.error || 'No hemos podido enviar tu inscripción. Inténtalo de nuevo.' }); this.cargarCodigo(); }
+      })
+      .catch(() => { this.setState({ enviando: false, error: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.' }); });
   }
   renderVals() {
     const S = this.state;
@@ -232,6 +252,7 @@ class Component extends DCLogic {
     if (S.telefono.replace(/\D/g, '').length < 9) falta.push('teléfono');
     if (!S.sel.length) falta.push('al menos un interés');
     if (!S.privacidad) falta.push('aceptar la privacidad');
+    if (S.codigo.replace(/\D/g, '').length !== 4) falta.push('el código de seguridad');
     const ok = falta.length === 0;
     const faqData = [
       ['¿En qué consiste la oferta?', 'El pack de 3 clases semanales cuesta 135 €/mes. Si estás entre los 100 primeros inscritos, lo pagas a 120 €/mes, el precio del pack de 2 clases, durante tus 3 primeros meses.'], ['¿Para qué clases vale?', 'Pilates suelo, pilates máquina, barre y entrenamientos personales grupales.'], ['¿Tengo que pagar algo ahora?', 'No. Apuntarte es gratis: solo reservas tu plaza Early Bird.'], ['¿Qué pasa después de los 3 meses?', 'Sigues con la tarifa habitual que elijas: 95 €/mes (1 sesión a la semana), 120 €/mes (2) o 135 €/mes (3).'],
@@ -250,14 +271,18 @@ class Component extends DCLogic {
       privacidad: S.privacidad, comercial: S.comercial,
       togglePrivacidad: () => this.setState({ privacidad: !S.privacidad }),
       toggleComercial: () => this.setState({ comercial: !S.comercial }),
-      enviar: () => { if (ok) this.setState({ sent: true }); else this.setState({ intento: true }); },
-      enviarStyle: (ok ? 'background:#1B1917;color:#F5F0E8;' : 'background:#BDB3A6;color:#1B1917;') + 'border:none;border-radius:999px;padding:17px;font-weight:600;font-size:16px;min-height:44px',
-      ayuda: ok ? 'Sin pagar nada ahora · Puedes darte de baja cuando quieras' : (S.intento ? 'Te falta: ' + falta.join(', ') + '.' : '* Campos obligatorios'),
+      enviar: () => { if (S.enviando) return; if (ok) this.enviarInscripcion(); else this.setState({ intento: true }); },
+      codigo: S.codigo, codigoMostrar: S.codigoMostrar, web: S.web,
+      setCodigo: (e) => this.setState({ codigo: e.target.value }),
+      setWeb: (e) => this.setState({ web: e.target.value }),
+      enviarTexto: S.enviando ? 'Enviando…' : 'Quiero mi plaza Early Bird',
+      enviarStyle: (ok && !S.enviando ? 'background:#1B1917;color:#F5F0E8;' : 'background:#BDB3A6;color:#1B1917;') + 'border:none;border-radius:999px;padding:17px;font-weight:600;font-size:16px;min-height:44px',
+      ayuda: S.error ? S.error : ok ? 'Sin pagar nada ahora · Puedes darte de baja cuando quieras' : (S.intento ? 'Te falta: ' + falta.join(', ') + '.' : '* Campos obligatorios'),
       notSent: !S.sent, sent: S.sent,
       nombreComa: S.nombre.trim() ? ', ' + S.nombre.trim().split(' ')[0] : '',
       emailMostrar: S.email || 'tu email',
       resumen: S.sel.join(' · '),
-      reiniciar: () => this.setState({ nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false })
+      reiniciar: () => { this.setState({ nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false, error: '' }); this.cargarCodigo(); }
     };
   }
 }
