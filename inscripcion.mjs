@@ -100,8 +100,8 @@ export default async function handler(req, res) {
     + '</table><p style="font-size:13px;color:#4E4943;margin-top:18px">Responde a este email para escribir directamente a ' + esc(nombre) + '.</p></div>';
   const text = 'Nueva inscripción Early Bird\n\n' + filas.map(([k, v]) => k + ': ' + v).join('\n') + '\n\nResponde a este email para escribir directamente a ' + nombre + '.';
 
-  // Modo prueba: con un email @resend.dev no se avisa al centro ni se cuenta la plaza
-  const prueba = /@resend\.dev$/i.test(email);
+  // Modo prueba: con un email @resend.dev o con «+prueba» (p. ej. nombre+prueba@gmail.com) no se avisa al centro ni se cuenta la plaza
+  const prueba = /@resend\.dev$/i.test(email) || /\+prueba@/i.test(email);
 
   if (!prueba) try {
     const r = await fetch('https://api.resend.com/emails', {
