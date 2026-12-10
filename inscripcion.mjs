@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 
 const PARA = 'Uamdani@gmail.com';
 const DE = 'The Good · Early Bird <earlybird@notificaciones.thegoodmadrid.com>';
-const INTERESES = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Yoga', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
+const INTERESES = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Entrenamientos personales grupales', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
 
 const firma = (texto, clave) => crypto.createHmac('sha256', clave).update(texto).digest('hex').slice(0, 32);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
