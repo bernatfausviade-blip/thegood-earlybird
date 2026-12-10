@@ -81,7 +81,7 @@ button{cursor:pointer}
 <form style="display: flex; flex-direction: column; gap: 22px">
 <div>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 34px; line-height: 1.05">Reserva tu plaza</h2>
-<p style="margin: 8px 0 0; font-size: 15px; color: #4E4943">Quedan plazas de las 100 Early Bird. Te avisaremos antes que a nadie.</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #4E4943">{{ plazasTexto }}</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Nombre *<input type="text" autocomplete="given-name" value="{{ nombre }}" onChange="{{ setNombre }}" placeholder="Tu nombre" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
@@ -216,7 +216,10 @@ class Component extends DCLogic {
     super(props);
     this.state = { nombre: '', apellidos: '', email: '', telefono: '', sel: [], privacidad: false, comercial: false, sent: false, intento: false, faqOpen: 0, codigo: '', codigoMostrar: '····', token: '', web: '', enviando: false, error: '' };
   }
-  componentDidMount() { this.cargarCodigo(); }
+  componentDidMount() { this.cargarCodigo(); this.cargarPlazas(); }
+  cargarPlazas() {
+    fetch('/api/plazas').then((r) => r.json()).then((d) => { if (d && typeof d.quedan === 'number') this.setState({ quedan: d.quedan }); }).catch(() => {});
+  }
   cargarCodigo() {
     fetch('/api/inscripcion', { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.code) this.setState({ codigoMostrar: d.code, token: d.token, codigo: '' }); }).catch(() => {});
   }
@@ -228,7 +231,7 @@ class Component extends DCLogic {
       body: JSON.stringify({ nombre: S.nombre, apellidos: S.apellidos, email: S.email, telefono: S.telefono, intereses: S.sel, privacidad: S.privacidad, comercial: S.comercial, codigo: S.codigo, token: S.token, web: S.web })
     }).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d.ok, error: d.error })))
       .then((d) => {
-        if (d.ok) this.setState({ sent: true, enviando: false });
+        if (d.ok) { this.setState({ sent: true, enviando: false }); setTimeout(() => this.cargarPlazas(), 25000); }
         else { this.setState({ enviando: false, error: d.error || 'No hemos podido enviar tu inscripción. Inténtalo de nuevo.' }); this.cargarCodigo(); }
       })
       .catch(() => { this.setState({ enviando: false, error: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.' }); });
@@ -278,6 +281,9 @@ class Component extends DCLogic {
       enviarTexto: S.enviando ? 'Enviando…' : 'Quiero mi plaza Early Bird',
       enviarStyle: (ok && !S.enviando ? 'background:#1B1917;color:#F5F0E8;' : 'background:#BDB3A6;color:#1B1917;') + 'border:none;border-radius:999px;padding:17px;font-weight:600;font-size:16px;min-height:44px',
       ayuda: S.error ? S.error : ok ? 'Sin pagar nada ahora · Puedes darte de baja cuando quieras' : (S.intento ? 'Te falta: ' + falta.join(', ') + '.' : '* Campos obligatorios'),
+      plazasTexto: typeof S.quedan !== 'number' ? 'Solo 100 plazas Early Bird. Te avisaremos antes que a nadie.'
+        : S.quedan > 0 ? 'Quedan ' + S.quedan + ' de las 100 plazas Early Bird. Te avisaremos antes que a nadie.'
+        : 'Las 100 plazas Early Bird están cubiertas. Apúntate igualmente y te avisaremos si se libera alguna.',
       notSent: !S.sent, sent: S.sent,
       nombreComa: S.nombre.trim() ? ', ' + S.nombre.trim().split(' ')[0] : '',
       emailMostrar: S.email || 'tu email',

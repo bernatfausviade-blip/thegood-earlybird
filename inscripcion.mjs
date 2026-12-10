@@ -6,6 +6,29 @@ const PARA = 'Uamdani@gmail.com';
 const DE = 'The Good · Early Bird <earlybird@notificaciones.thegoodmadrid.com>';
 const INTERESES = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Entrenamientos personales grupales', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
 
+const SEGMENTO = '08709326-6cad-4989-bbc4-7a96f878c0c2'; // «The Good · Early Bird» en Resend: cuenta las plazas
+
+// Guarda la inscripción como contacto del segmento (para el contador y para borrar pruebas desde Resend).
+async function guardarContacto(clave, c) {
+  const api = (ruta, cuerpo) => fetch('https://api.resend.com' + ruta, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo || {})
+  });
+  const base = { email: c.email, first_name: c.nombre, last_name: c.apellidos, unsubscribed: !c.comercial, segments: [{ id: SEGMENTO }] };
+  try {
+    let r = await api('/contacts', { ...base, properties: { telefono: c.telefono, intereses: c.intereses.join(', '), origen: 'early-bird' } });
+    if (r.ok) return;
+    console.error('Contacto con datos', r.status, await r.text());
+    r = await api('/contacts', base);
+    if (r.ok) return;
+    console.error('Contacto', r.status, await r.text());
+    // Ya existía: solo se asegura que esté en el segmento
+    r = await api('/contacts/' + encodeURIComponent(c.email) + '/segments/' + SEGMENTO);
+    if (!r.ok) console.error('Segmento', r.status, await r.text());
+  } catch (e) {
+    console.error('Contacto', e);
+  }
+}
+
 const firma = (texto, clave) => crypto.createHmac('sha256', clave).update(texto).digest('hex').slice(0, 32);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const limpio = (v, max) => String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
@@ -100,5 +123,6 @@ export default async function handler(req, res) {
     console.error('Resend', e);
     return mal(res, 'No hemos podido enviar tu inscripción. Inténtalo de nuevo o escríbenos por WhatsApp al 646 642 693.', 502);
   }
+  await guardarContacto(clave, { email, nombre, apellidos, telefono, intereses, comercial });
   return res.status(200).json({ ok: true });
 }
