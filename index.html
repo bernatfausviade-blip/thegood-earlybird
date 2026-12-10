@@ -28,6 +28,13 @@ button{cursor:pointer}
 [style*="padding: 16px 32px"],[style*="padding: 48px 32px"]{padding-left:20px!important;padding-right:20px!important}
 [style*="padding: 36px"]{padding:22px!important}h2{font-size:32px!important}
 [style*="font-size: 72px"]{font-size:56px!important}[style*="min-height: 320px"]{min-height:260px!important}}
+
+.tg-live{width:8px;height:8px;border-radius:50%;background:#E8553B;display:inline-block;flex:none;box-shadow:0 0 0 0 rgba(232,85,59,.6);animation:tglive 1.6s infinite}
+@keyframes tglive{0%{box-shadow:0 0 0 0 rgba(232,85,59,.55)}70%{box-shadow:0 0 0 9px rgba(232,85,59,0)}100%{box-shadow:0 0 0 0 rgba(232,85,59,0)}}
+.tg-bar{transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tg-sticky{display:none}
+@media (max-width:640px){.tg-sticky{display:flex!important}body{padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){.tg-live{animation:none}.tg-bar{transition:none}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}</style>
 </head>
@@ -81,7 +88,15 @@ button{cursor:pointer}
 <form style="display: flex; flex-direction: column; gap: 22px">
 <div>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 34px; line-height: 1.05">Reserva tu plaza</h2>
-<p style="margin: 8px 0 0; font-size: 15px; color: #4E4943">{{ plazasTexto }}</p>
+<div style="margin-top: 16px; background: #1B1917; color: #F5F0E8; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 8px; font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #D6C8B4"><span class="tg-live"></span>PLAZAS EN DIRECTO</span>
+<span style="font-family: Archivo, sans-serif; font-size: 11px; letter-spacing: 2px; font-weight: 700; color: #F5F0E8">{{ fomoMsg }}</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Bodoni Moda', serif; font-size: 64px; line-height: .9; font-variant-numeric: tabular-nums">{{ quedanNum }}</span><span style="font-size: 15px; color: #BDB3A6">plazas libres de 100</span></div>
+<div style="height: 8px; border-radius: 99px; background: #3A3430; overflow: hidden"><div class="tg-bar" style="{{ barraStyle }}"></div></div>
+<span style="font-size: 13px; line-height: 1.45; color: #BDB3A6">{{ reservadasTxt }}</span>
+</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4E4943">Nombre *<input type="text" autocomplete="given-name" value="{{ nombre }}" onChange="{{ setNombre }}" placeholder="Tu nombre" style="padding: 14px; border: 1px solid #BDB3A6; border-radius: 12px; background: #FFFFFF; color: #1B1917"></label>
@@ -208,6 +223,10 @@ button{cursor:pointer}
 </footer>
 
 </div>
+<a href="#apuntate" class="tg-sticky" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; background: #1B1917; color: #F5F0E8; border-radius: 999px; padding: 14px 18px; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 15px; font-family: Inter, system-ui, sans-serif">
+<span style="display: flex; align-items: center; gap: 10px"><span class="tg-live"></span><span>Quedan <strong>{{ quedanNum }}</strong> plazas Early Bird</span></span>
+<span style="background: #D6C8B4; color: #1B1917; border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px">Apúntate</span>
+</a>
 </template>
 <script src="/dcrt.js"></script>
 <script>
@@ -218,7 +237,19 @@ class Component extends DCLogic {
   }
   componentDidMount() { this.cargarCodigo(); this.cargarPlazas(); }
   cargarPlazas() {
-    fetch('/api/plazas').then((r) => r.json()).then((d) => { if (d && typeof d.quedan === 'number') this.setState({ quedan: d.quedan }); }).catch(() => {});
+    fetch('/api/plazas').then((r) => r.json()).then((d) => {
+      if (!d || typeof d.quedan !== 'number') return;
+      const fin = d.quedan;
+      let n = typeof this.state.mostrar === 'number' ? this.state.mostrar : 100;
+      this.setState({ quedan: fin });
+      clearInterval(this._t);
+      if (n <= fin) { this.setState({ mostrar: fin }); return; }
+      this._t = setInterval(() => {
+        n = Math.max(fin, n - Math.max(1, Math.ceil((n - fin) / 7)));
+        this.setState({ mostrar: n });
+        if (n === fin) clearInterval(this._t);
+      }, 45);
+    }).catch(() => {});
   }
   cargarCodigo() {
     fetch('/api/inscripcion', { cache: 'no-store' }).then((r) => r.json()).then((d) => { if (d && d.code) this.setState({ codigoMostrar: d.code, token: d.token, codigo: '' }); }).catch(() => {});
@@ -284,6 +315,12 @@ class Component extends DCLogic {
       plazasTexto: typeof S.quedan !== 'number' ? 'Solo 100 plazas Early Bird. Te avisaremos antes que a nadie.'
         : S.quedan > 0 ? 'Quedan ' + S.quedan + ' de las 100 plazas Early Bird. Te avisaremos antes que a nadie.'
         : 'Las 100 plazas Early Bird están cubiertas. Apúntate igualmente y te avisaremos si se libera alguna.',
+      quedanNum: typeof S.mostrar === 'number' ? S.mostrar : 100,
+      barraStyle: 'height:100%;border-radius:99px;background:linear-gradient(90deg,#D6C8B4,#F5F0E8);width:' + (typeof S.quedan === 'number' ? Math.max(S.quedan, 2) : 100) + '%',
+      fomoMsg: typeof S.quedan !== 'number' ? 'SOLO 100 PLAZAS' : S.quedan === 0 ? 'COMPLETO' : S.quedan <= 10 ? '¡ÚLTIMAS PLAZAS!' : S.quedan <= 30 ? 'QUEDAN MUY POCAS' : S.quedan <= 60 ? 'SE ESTÁN AGOTANDO' : 'SOLO 100 PLAZAS',
+      reservadasTxt: typeof S.quedan !== 'number' || S.quedan === 100 ? 'Sé de los primeros: el precio Early Bird es solo para las 100 primeras personas. Después, 135 €/mes.'
+        : S.quedan === 0 ? 'Se han cubierto las 100 plazas. Apúntate y te avisaremos si se libera alguna.'
+        : (100 - S.quedan) + (100 - S.quedan === 1 ? ' plaza ya reservada' : ' plazas ya reservadas') + '. Cuando se acaben, vuelve el precio normal de 135 €/mes.',
       notSent: !S.sent, sent: S.sent,
       nombreComa: S.nombre.trim() ? ', ' + S.nombre.trim().split(' ')[0] : '',
       emailMostrar: S.email || 'tu email',
