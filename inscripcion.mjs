@@ -1,9 +1,12 @@
 // Inscripciones Early Bird de The Good: valida el formulario y envía el aviso por Resend.
 // Necesita la variable de entorno RESEND_API_KEY en el proyecto de Vercel.
 import crypto from 'node:crypto';
+import { correoConfirmacion } from './email-confirmacion.mjs';
 
 const PARA = 'Uamdani@gmail.com';
 const DE = 'The Good · Early Bird <earlybird@notificaciones.thegoodmadrid.com>';
+const DE_CLIENTE = 'The Good <earlybird@notificaciones.thegoodmadrid.com>';
+const RESPONDER_A = 'Uamdani@gmail.com'; // cambiar por el email corporativo cuando exista
 const INTERESES = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Entrenamientos personales grupales', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
 
 const SEGMENTO = '08709326-6cad-4989-bbc4-7a96f878c0c2'; // «The Good · Early Bird» en Resend: cuenta las plazas
@@ -97,7 +100,10 @@ export default async function handler(req, res) {
     + '</table><p style="font-size:13px;color:#4E4943;margin-top:18px">Responde a este email para escribir directamente a ' + esc(nombre) + '.</p></div>';
   const text = 'Nueva inscripción Early Bird\n\n' + filas.map(([k, v]) => k + ': ' + v).join('\n') + '\n\nResponde a este email para escribir directamente a ' + nombre + '.';
 
-  try {
+  // Modo prueba: con un email @resend.dev no se avisa al centro ni se cuenta la plaza
+  const prueba = /@resend\.dev$/i.test(email);
+
+  if (!prueba) try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -123,6 +129,23 @@ export default async function handler(req, res) {
     console.error('Resend', e);
     return mal(res, 'No hemos podido enviar tu inscripción. Inténtalo de nuevo o escríbenos por WhatsApp al 646 642 693.', 502);
   }
-  await guardarContacto(clave, { email, nombre, apellidos, telefono, intereses, comercial });
+  if (!prueba) await guardarContacto(clave, { email, nombre, apellidos, telefono, intereses, comercial });
+
+  // Confirmación a la persona inscrita (si falla, la inscripción ya está hecha)
+  try {
+    const c = correoConfirmacion({ nombre, intereses });
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + clave,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'confirmacion/' + crypto.createHash('sha256').update(email + '|' + ts).digest('hex')
+      },
+      body: JSON.stringify({ from: DE_CLIENTE, to: [email], reply_to: RESPONDER_A, subject: c.subject, html: c.html, text: c.text, tags: [{ name: 'origen', value: 'early-bird-confirmacion' }] })
+    });
+    if (!r.ok) console.error('Confirmación', r.status, await r.text());
+  } catch (e) {
+    console.error('Confirmación', e);
+  }
   return res.status(200).json({ ok: true });
 }
