@@ -73,7 +73,7 @@ ${lista ? `<tr><td class="tg-pad" style="padding:24px 48px 0">
 <tr><td align="center" style="background:#121110;padding:30px 32px;font-family:${sans};font-size:13px;line-height:1.7;color:#BDB3A6">
   <strong style="color:#F5F0E8">The Good · Wellness &amp; Sport Performance Center</strong><br>
   C/ Gales 39, local 3 · 28052 El Cañaveral, Madrid<br>
-  <a href="tel:+34646642693" style="color:#BDB3A6;text-decoration:none">646 642 693</a> · <a href="mailto:Uamdani@gmail.com" style="color:#BDB3A6;text-decoration:none">Uamdani@gmail.com</a><br>
+  <a href="tel:+34646642693" style="color:#BDB3A6;text-decoration:none">646 642 693</a> · <a href="mailto:info@thegoodmadrid.com" style="color:#BDB3A6;text-decoration:none">info@thegoodmadrid.com</a><br>
   <a href="https://thegoodmadrid.com" style="color:#D6C8B4;text-decoration:none">thegoodmadrid.com</a>
   <div style="padding-top:16px;font-size:11px;color:#8B8783">Recibes este email porque te has inscrito en la promoción Early Bird de The Good. Si tienes cualquier duda, responde a este mensaje.</div>
 </td></tr>
@@ -100,7 +100,7 @@ Descubre el centro en 3D: https://thegoodmadrid.com/centro-3d
 
 The Good · Wellness & Sport Performance Center
 C/ Gales 39, local 3 · 28052 El Cañaveral, Madrid
-646 642 693 · Uamdani@gmail.com · thegoodmadrid.com`;
+646 642 693 · info@thegoodmadrid.com · thegoodmadrid.com`;
 
   return { subject: 'Ya estás dentro: tu plaza Early Bird en The Good', html, text };
 }

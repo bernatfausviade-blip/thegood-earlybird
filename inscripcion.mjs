@@ -3,10 +3,10 @@
 import crypto from 'node:crypto';
 import { correoConfirmacion } from './email-confirmacion.mjs';
 
-const PARA = 'Uamdani@gmail.com';
+const PARA = 'info@thegoodmadrid.com';
 const DE = 'The Good · Early Bird <earlybird@notificaciones.thegoodmadrid.com>';
 const DE_CLIENTE = 'The Good <earlybird@notificaciones.thegoodmadrid.com>';
-const RESPONDER_A = 'Uamdani@gmail.com'; // cambiar por el email corporativo cuando exista
+const RESPONDER_A = 'info@thegoodmadrid.com';
 const INTERESES = ['Pilates suelo', 'Pilates máquina', 'Barre', 'Entrenamientos personales grupales', 'Entrenamientos personales', 'Fisioterapia', 'Unidad de la mujer', 'Readaptación deportiva', 'Medicina deportiva'];
 
 const SEGMENTO = '08709326-6cad-4989-bbc4-7a96f878c0c2'; // «The Good · Early Bird» en Resend: cuenta las plazas
