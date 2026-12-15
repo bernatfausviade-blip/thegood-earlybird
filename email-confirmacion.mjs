@@ -31,7 +31,7 @@ export function correoConfirmacion({ nombre, intereses, base = 'https://apertura
 <tr><td style="line-height:0"><img src="${base}/hero-email.jpg" width="600" alt="Clase de pilates en The Good" style="display:block;border:0;width:100%;height:auto"></td></tr>
 
 <tr><td class="tg-pad" style="padding:40px 48px 8px">
-  <div style="${eyebrow};color:#5C4A3C">Promoción Early Bird · Apertura enero 2027</div>
+  <div style="${eyebrow};color:#5C4A3C">Promoción Early Bird · Apertura febrero 2027</div>
   <h1 class="tg-h1" style="margin:14px 0 0;font-family:${serif};font-weight:400;font-size:38px;line-height:1.08;color:#1B1917">¡Ya estás dentro${n ? ', ' + n : ''}!</h1>
   <p style="margin:18px 0 0;font-family:${sans};font-size:16px;line-height:1.6;color:#4E4943">Gracias por apuntarte a The Good. Hemos registrado tu inscripción a la promoción Early Bird y serás de los primeros en saber todo sobre la apertura.</p>
 </td></tr>
@@ -60,7 +60,7 @@ ${lista ? `<tr><td class="tg-pad" style="padding:24px 48px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
     ${paso('01', 'Te escribimos antes de abrir', 'Te avisaremos de la fecha exacta de apertura y de cómo activar tu pack.')}
     ${paso('02', 'Activas tu pack en el centro', 'No tienes que pagar nada ahora ni por internet.')}
-    ${paso('03', 'Empiezas en enero de 2027', 'Te esperamos en C/ Gales 39, El Cañaveral (Madrid).')}
+    ${paso('03', 'Empiezas en febrero de 2027', 'Te esperamos en C/ Gales 39, El Cañaveral (Madrid).')}
   </table>
 </td></tr>
 
@@ -94,7 +94,7 @@ ${intereses.length ? '\nTe informaremos sobre: ' + intereses.join(' · ') + '\n'
 ¿Qué pasa ahora?
 01. Te escribimos antes de abrir: fecha exacta y cómo activar tu pack.
 02. Activas tu pack en el centro: no pagas nada ahora ni por internet.
-03. Empiezas en enero de 2027, en C/ Gales 39, El Cañaveral (Madrid).
+03. Empiezas en febrero de 2027, en C/ Gales 39, El Cañaveral (Madrid).
 
 Descubre el centro en 3D: https://thegoodmadrid.com/centro-3d
 
